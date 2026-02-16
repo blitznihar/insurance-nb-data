@@ -1,0 +1,30 @@
+[
+  {
+    "ssn_hash": "abc123...",
+    "ssn_last_4": "3333",
+    "pii_encrypted": {
+      "first_name": "encrypted_blob_1",
+      "last_name": "encrypted_blob_2",
+      "email": "encrypted_blob_3"
+    },
+    "address": "123 Main St, Anytown, USA",
+    "credit_score": 720,
+    "history": {"prior_applications": 0, "prior_claims": 0},
+    "created_at": "2024-01-15T10:00:00Z",
+    "updated_at": "2024-01-15T10:00:00Z"
+  },
+  {
+    "ssn_hash": "def456...",
+    "ssn_last_4": "4444",
+    "pii_encrypted": {
+      "first_name": "encrypted_blob_4",
+      "last_name": "encrypted_blob_5",
+      "email": "encrypted_blob_6"
+    },
+    "address": "456 Oak Ave, Springfield, USA",
+    "credit_score": 680,
+    "history": {"prior_applications": 1, "prior_claims": 0},
+    "created_at": "2024-01-16T11:30:00Z",
+    "updated_at": "2024-01-16T11:30:00Z"
+  }
+]

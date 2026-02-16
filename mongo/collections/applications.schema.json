@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Application",
+  "description": "Life insurance application record",
+  "type": "object",
+  "required": ["customer_id", "status", "created_at"],
+  "properties": {
+    "_id": {"type": "string"},
+    "customer_id": {
+      "type": "string",
+      "description": "Reference to customers collection"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "approved", "declined", "withdrawn"]
+    },
+    "policy_type": {
+      "type": "string",
+      "enum": ["term_life", "whole_life", "universal_life"]
+    },
+    "coverage_amount": {
+      "type": "number",
+      "description": "Coverage in USD"
+    },
+    "term_years": {
+      "type": "integer",
+      "description": "Term length for term life policies"
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

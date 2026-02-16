@@ -1,0 +1,93 @@
+# -----------------------------
+# Recommended .gitignore
+# Tailored for this repo: Python scripts, Docker, Mongo seed files, editors
+# -----------------------------
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Windows thumbnails
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Virtual environment tools
+/.venv
+/.env
+.env.*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*~
+
+# Jupyter
+.ipynb_checkpoints
+
+# Docker
+# Ignore Docker env overrides and local compose files
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# Docker-related generated folders (if used locally)
+/tmp/
+/var/lib/docker/
+
+# Mongo local data (if you mount a local data directory for development)
+/data/
+/mongo/data/
+
+# Secrets / keys
+*.pem
+*.key
+secrets.yml
+credentials.json
+
+# Database files
+*.db
+*.sqlite3
+
+# Seed and schema files (keep these tracked)
+# The `seed/` and `mongo/collections/` folders should remain in git by default
+
+# Misc
+coverage.xml
+*.cover
+*.log.*
+tags
+
+# Ensure the project .gitignore itself remains tracked
+# End of file

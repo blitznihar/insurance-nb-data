@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UnderwritingThread",
+  "description": "AI agent conversation thread",
+  "type": "object",
+  "required": ["thread_id", "customer_id", "status", "created_at"],
+  "properties": {
+    "_id": {"type": "string"},
+    "thread_id": {
+      "type": "string",
+      "description": "Azure AI Foundry thread ID"
+    },
+    "customer_id": {"type": "string"},
+    "application_id": {"type": "string"},
+    "status": {
+      "type": "string",
+      "enum": ["active", "completed", "abandoned", "escalated"]
+    },
+    "message_count": {"type": "integer"},
+    "total_tokens_used": {"type": "integer"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

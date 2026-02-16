@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Customer",
+  "description": "Customer PII and profile information",
+  "type": "object",
+  "required": ["ssn_hash", "ssn_last_4", "created_at"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "MongoDB ObjectId"
+    },
+    "_schema_version": {
+      "type": "string",
+      "enum": ["2.0"],
+      "description": "Schema version for evolution tracking"
+    },
+    "ssn_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of SSN for secure lookup",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ssn_last_4": {
+      "type": "string",
+      "description": "Last 4 digits of SSN for display",
+      "pattern": "^[0-9]{4}$"
+    },
+    "pii_encrypted": {
+      "type": "object",
+      "description": "PII encrypted at rest using Fernet (AES-128)",
+      "required": ["first_name", "last_name", "email"],
+      "properties": {
+        "first_name": {"type": "string"},
+        "last_name": {"type": "string"},
+        "email": {"type": "string"}
+      }
+    },
+    "address": {
+      "type": "string",
+      "description": "Mailing address"
+    },
+    "credit_score": {
+      "type": "integer",
+      "minimum": 300,
+      "maximum": 850
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "prior_applications": {"type": "integer"},
+        "prior_claims": {"type": "integer"},
+        "last_application_date": {"type": "string", "format": "date-time"}
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deleted_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Soft delete timestamp"
+    }
+  }
+}

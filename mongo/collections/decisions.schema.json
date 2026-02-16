@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Decision",
+  "description": "Final underwriting decision record",
+  "type": "object",
+  "required": ["customer_id", "thread_id", "decision", "tier", "premium_multiplier", "created_at"],
+  "properties": {
+    "_id": {"type": "string"},
+    "customer_id": {"type": "string"},
+    "application_id": {"type": "string"},
+    "thread_id": {"type": "string"},
+    "decision": {
+      "type": "string",
+      "enum": ["Approved", "Declined", "Manual Review"]
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["Preferred Plus", "Preferred", "Standard Plus", "Standard", "Rated", "Declined"]
+    },
+    "premium_multiplier": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 3.0
+    },
+    "explanation": {"type": "string"},
+    "top_factors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["factor", "impact"],
+        "properties": {
+          "factor": {"type": "string"},
+          "impact": {"type": "string"}
+        }
+      }
+    },
+    "reconsideration_path": {"type": ["string", "null"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "approved_by": {"type": ["string", "null"]},
+    "approval_timestamp": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

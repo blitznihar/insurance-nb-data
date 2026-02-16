@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AuditEvent",
+  "description": "Immutable audit log for compliance",
+  "type": "object",
+  "required": ["event_type", "action", "timestamp", "immutable_signature"],
+  "properties": {
+    "_id": {"type": "string"},
+    "event_type": {
+      "type": "string",
+      "enum": ["CUSTOMER_LOOKUP", "PII_ACCESS", "DECISION_MADE", "DATA_EXPORT", "THREAD_CREATED", "MANUAL_REVIEW"]
+    },
+    "user_id": {"type": ["string", "null"]},
+    "customer_id": {"type": ["string", "null"]},
+    "application_id": {"type": ["string", "null"]},
+    "thread_id": {"type": ["string", "null"]},
+    "decision_id": {"type": ["string", "null"]},
+    "action": {
+      "type": "string",
+      "enum": ["READ", "WRITE", "DELETE", "EXPORT"]
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "Masked IP (last octet removed)"
+    },
+    "timestamp": {"type": "string", "format": "date-time"},
+    "data_accessed": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of fields accessed (e.g., ssn_last_4, credit_score)"
+    },
+    "reason": {"type": "string"},
+    "immutable_signature": {
+      "type": "string",
+      "description": "SHA-256 hash of event for tamper detection"
+    }
+  }
+}
